@@ -1,0 +1,214 @@
+configuration:
+  pageTitle: TDOC — архитектурный макет
+  pageTitleSuffix: ""
+  enableSPA: false
+  enablePopovers: true
+  locale: ru-RU
+  baseUrl: semsig13-tech.github.io/NEW-DESIGN
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - "*.trash"
+    - ".trash/**"
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      header: Source Sans Pro
+      body: Source Sans Pro
+      code: IBM Plex Mono
+    colors:
+      lightMode:
+        light: "#faf8f8"
+        lightgray: "#e5e5e5"
+        gray: "#b8b8b8"
+        darkgray: "#4e4e4e"
+        dark: "#2b2b2b"
+        secondary: "#284b63"
+        tertiary: "#84a59d"
+        highlight: "rgba(143, 159, 169, 0.15)"
+        textHighlight: "#fff23688"
+      darkMode:
+        light: "#161618"
+        lightgray: "#393639"
+        gray: "#646464"
+        darkgray: "#d4d4d4"
+        dark: "#ebebec"
+        secondary: "#7b97aa"
+        tertiary: "#84a59d"
+        highlight: "rgba(143, 159, 169, 0.15)"
+        textHighlight: "#b3aa0288"
+
+plugins:
+  - source: "@quartz-community/created-modified-date"
+    enabled: true
+    options:
+      defaultDateType: modified
+      priority: [frontmatter, git, filesystem]
+    order: 10
+  - source: "@quartz-community/syntax-highlighting"
+    enabled: true
+    options:
+      theme:
+        light: github-light
+        dark: github-dark
+      keepBackground: false
+    order: 20
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    options:
+      enableInHtmlEmbed: false
+      enableCheckbox: true
+    order: 30
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 40
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    order: 100
+    layout:
+      position: right
+      priority: 30
+  - source: "@quartz-community/crawl-links"
+    enabled: true
+    options:
+      markdownLinkResolution: shortest
+    order: 60
+  - source: "@quartz-community/description"
+    enabled: true
+    order: 70
+  - source: "@quartz-community/latex"
+    enabled: true
+    options:
+      renderEngine: katex
+    order: 80
+  - source: "@quartz-community/content-index"
+    enabled: true
+    options:
+      enableSiteMap: true
+      enableRSS: true
+  - source: "@quartz-community/favicon"
+    enabled: true
+  - source: "@quartz-community/content-page"
+    enabled: true
+  - source: "@quartz-community/folder-page"
+    enabled: true
+  - source: "@quartz-community/tag-page"
+    enabled: true
+  - source: "@quartz-community/search"
+    enabled: true
+    layout:
+      position: left
+      priority: 20
+      group: toolbar
+      groupOptions:
+        grow: true
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout:
+      position: right
+      priority: 50
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 10
+  - source: "@quartz-community/content-meta"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 20
+  - source: "@quartz-community/page-title"
+    enabled: true
+    layout:
+      position: left
+      priority: 10
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout:
+      position: left
+      priority: 30
+      group: toolbar
+  - source: "@quartz-community/reader-mode"
+    enabled: true
+    layout:
+      position: left
+      priority: 35
+      group: toolbar
+  - source: "@quartz-community/breadcrumbs"
+    enabled: true
+    options:
+      rootName: "Главная"
+    layout:
+      position: beforeBody
+      priority: 5
+      condition: not-index
+
+  # Existing TDOC DOCX/PDF exporter. Keep the plugin; the Pages site contains demo material only.
+  - source: github:semsig13-tech/quartz-export#main
+    enabled: true
+    order: 95
+    options:
+      manifestPath: static/tdoc-export-index.json
+      iconPath: static/tdoc-export.svg
+      toolbarSelector: ".search, .darkmode, .readermode"
+      explorerSelector: ".explorer"
+      buttonLabel: "Экспорт"
+      customCss: static/export.css
+      themeXml: themes/export-theme.xml
+      headerImagePath: static/header-image.png
+      includeDrafts: false
+      enableDocxExport: true
+      enablePdfExport: true
+
+  # Reuse the existing project tree and corporate footer.
+  - source: github:semsig13-tech/custom-explorer#main
+    enabled: true
+    layout:
+      position: left
+      priority: 50
+  - source: github:semsig13-tech/custom-footer#main
+    enabled: true
+    options:
+      copyrightText: Таврида Электрик
+      copyright: true
+      links:
+        tavrida.ru: https://www.tavrida.ru/ter/
+        VK: https://vk.ru/tavrida_electric
+        MAX: https://max.ru/id7714418269_biz
+
+  # Available for integration; disabled in the public prototype.
+  - source: github:semsig13-tech/quartz-maintenance-banner#main
+    enabled: false
+    options:
+      enabled: false
+  - source: github:semsig13-tech/quartz-ai-chat-widget#main
+    enabled: false
+    options:
+      mode: custom
+      customConfigUrl: "https://cdn.jsdelivr.net/gh/semsig13-tech/quartz-ai-chat-widget@main/config/ai-chat-widget-config.js"
+      excludeSlugs: ["404"]
+
+layout:
+  groups:
+    toolbar:
+      priority: 35
+      direction: row
+      gap: 0.5rem
+  byPageType:
+    "404":
+      positions:
+        beforeBody: []
+        left: []
+        right: []
+    content: {}
+    folder:
+      exclude: [reader-mode]
+      positions:
+        right: []
+    tag:
+      exclude: [reader-mode]
+      positions:
+        right: []
+    canvas: {}
