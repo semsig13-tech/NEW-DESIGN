@@ -3,8 +3,7 @@ name: Build and deploy TDOC design prototype
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: read
@@ -25,55 +24,57 @@ jobs:
           repository: jackyzha0/quartz
           ref: v5
           path: quartz
-
-      - name: Checkout NEW-DESIGN prototype
+      - name: Checkout NEW-DESIGN
         uses: actions/checkout@v4
         with:
           ref: main
           path: design
-
+      - name: Checkout TDOC documentation
+        uses: actions/checkout@v4
+        with:
+          repository: semsig13-tech/TDOC
+          ref: v5
+          path: tdoc-source
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-
-      - name: Overlay prototype content and configuration
+      - name: Assemble site
         run: |
           rm -rf quartz/content
-          cp -R design/content quartz/content
+          cp -R tdoc-source/content quartz/content
+          cp -R design/content/library quartz/content/library
+          cp design/content/index.md quartz/content/index.md
           cp design/quartz.config.yaml quartz/quartz.config.yaml
           cp design/quartz/styles/tdoc-design.scss quartz/quartz/styles/tdoc-design.scss
           cat design/quartz/styles/tdoc-design.scss >> quartz/quartz/styles/custom.scss
           cp design/static/tdoc-design.js quartz/quartz/static/tdoc-design.js
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: quartz/package-lock.json
-
       - name: Install dependencies
         working-directory: quartz
         run: npm ci
-
       - name: Install Quartz plugins
         working-directory: quartz
         run: npx quartz plugin install --from-config --latest
-
       - name: Build Quartz
         working-directory: quartz
         run: npx quartz build
-
-      - name: Verify generated site
+      - name: Verify generated site and features
         run: |
           test -s quartz/public/index.html
-          test -s quartz/public/library/cm-15/index.html
+          test -s quartz/public/smart-платформа/index.html
+          test -s quartz/public/компоненты-smart-платформы/модуль-управления-серии-см_15/index.html
+          test -s quartz/public/компоненты-smart-платформы/модуль-arcnet-2/index.html
           test -s quartz/public/static/tdoc-design.js
-
+          test -s quartz/public/static/tdoc-export-index.json
+          test -s quartz/public/static/tdoc-export.svg
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: quartz/public
-
   deploy:
     environment:
       name: github-pages
