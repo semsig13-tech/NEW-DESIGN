@@ -45,6 +45,9 @@ jobs:
           mkdir -p 'quartz/content/Компоненты Smart-платформы'
           cp 'design/content/Компоненты Smart-платформы/index.md' 'quartz/content/Компоненты Smart-платформы/index.md'
           cp -R design/content/scenarios quartz/content/scenarios
+          cp -R design/content/login quartz/content/login
+          cp -R design/content/internal quartz/content/internal
+          cp -R design/content/fw-demo quartz/content/fw-demo
           cp design/content/index.md quartz/content/index.md
           cp design/quartz.config.yaml quartz/quartz.config.yaml
           cp design/quartz/styles/tdoc-design.scss quartz/quartz/styles/tdoc-design.scss
@@ -62,6 +65,8 @@ jobs:
       - name: Install Quartz plugins
         working-directory: quartz
         run: npx quartz plugin install --from-config --latest
+      - name: Inject FW version controls from YAML
+        run: node design/scripts/inject-fw-version-controls.mjs quartz/content
       - name: Build Quartz
         working-directory: quartz
         run: npx quartz build
@@ -73,6 +78,10 @@ jobs:
           find quartz/public -type f -iname '*arcnet-2*.html' -print -quit | grep -q .
           test -s quartz/public/компоненты-smart-платформы/index.html
           test -s quartz/public/scenarios/index.html
+          test -s quartz/public/login/index.html
+          test -s quartz/public/internal/index.html
+          test -s quartz/public/fw-demo/controller-cm15/index.html
+          test -s quartz/public/fw-demo/arcnet-2/index.html
           test -s quartz/public/static/tdoc-design.js
           test -s quartz/public/static/tdoc-export-index.json
           test -s quartz/public/static/tdoc-export.svg
