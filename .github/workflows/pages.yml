@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: jackyzha0/quartz
-          ref: main
+          ref: v5
           path: quartz
 
       - name: Checkout NEW-DESIGN prototype
@@ -31,6 +31,9 @@ jobs:
         with:
           ref: main
           path: design
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
       - name: Overlay prototype content and configuration
         run: |
