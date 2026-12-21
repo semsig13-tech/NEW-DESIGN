@@ -1,0 +1,83 @@
+name: Build and deploy TDOC design prototype
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Quartz v5
+        uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: main
+          path: quartz
+
+      - name: Checkout NEW-DESIGN prototype
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: design
+
+      - name: Overlay prototype content and configuration
+        run: |
+          rm -rf quartz/content
+          cp -R design/content quartz/content
+          cp design/quartz.config.yaml quartz/quartz.config.yaml
+          cp design/quartz/styles/tdoc-design.scss quartz/quartz/styles/tdoc-design.scss
+          cat design/quartz/styles/tdoc-design.scss >> quartz/quartz/styles/custom.scss
+          cp design/static/tdoc-design.js quartz/quartz/static/tdoc-design.js
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: quartz/package-lock.json
+
+      - name: Install dependencies
+        working-directory: quartz
+        run: npm ci
+
+      - name: Install Quartz plugins
+        working-directory: quartz
+        run: npx quartz plugin install --from-config --latest
+
+      - name: Build Quartz
+        working-directory: quartz
+        run: npx quartz build
+
+      - name: Verify generated site
+        run: |
+          test -s quartz/public/index.html
+          test -s quartz/public/library/cm-15/index.html
+          test -s quartz/public/static/tdoc-design.js
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: quartz/public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
