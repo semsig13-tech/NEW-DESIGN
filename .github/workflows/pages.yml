@@ -42,6 +42,9 @@ jobs:
           rm -rf quartz/content
           cp -R tdoc-source/content quartz/content
           cp -R design/content/library quartz/content/library
+          mkdir -p 'quartz/content/Компоненты Smart-платформы'
+          cp 'design/content/Компоненты Smart-платформы/index.md' 'quartz/content/Компоненты Smart-платформы/index.md'
+          cp -R design/content/scenarios quartz/content/scenarios
           cp design/content/index.md quartz/content/index.md
           cp design/quartz.config.yaml quartz/quartz.config.yaml
           cp design/quartz/styles/tdoc-design.scss quartz/quartz/styles/tdoc-design.scss
