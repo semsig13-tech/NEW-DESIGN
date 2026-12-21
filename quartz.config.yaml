@@ -184,8 +184,9 @@ plugins:
     options:
       enabled: false
   - source: github:semsig13-tech/quartz-ai-chat-widget#main
-    enabled: false
+    enabled: true
     options:
+      enabled: true
       mode: custom
       customConfigUrl: "https://cdn.jsdelivr.net/gh/semsig13-tech/quartz-ai-chat-widget@main/config/ai-chat-widget-config.js"
       excludeSlugs: ["404"]
