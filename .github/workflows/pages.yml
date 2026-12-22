@@ -68,7 +68,7 @@ jobs:
         run: |
           node --check design/plugins/tdoc-document-versions/build.mjs
           node --check design/plugins/tdoc-document-versions/runtime.js
-      - name: Build document version metadata
+      - name: Build version metadata and populate archive filters
         run: node design/plugins/tdoc-document-versions/build.mjs quartz/content quartz/quartz/static /NEW-DESIGN/
       - name: Build Quartz
         working-directory: quartz
@@ -143,6 +143,8 @@ jobs:
           check_file quartz/public/library/cm-15/versions/2-3/index.html
           check_contains quartz/public/library/cm-15/index.html 'tdoc-document-version-source'
           check_contains quartz/public/library/cm-15/index.html 'versions/2-3/'
+          check_contains quartz/public/index.html 'library/cm-15/versions/2-3/index'
+          check_contains quartz/public/library/index.html 'library/cm-15/versions/2-3/index'
           if [[ -e quartz/public/fw-demo ]]; then echo "::error::Obsolete FW demo folder is still published"; exit 1; fi
           check_file quartz/public/static/tdoc-design.js
           check_file quartz/public/static/tdoc-document-versions.js
