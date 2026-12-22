@@ -17,6 +17,6 @@ description: Демонстрационная страница входа во �
     <div class="tdoc-login-note">Макет интерфейса: данные заполнены автоматически, пароль отображается точками. Нажатие «Войти» открывает внутренний контур без реальной аутентификации.</div>
     <button type="submit">Войти</button>
   </form>
-  <p><a href="/NEW-DESIGN/">← Вернуться во внешний контур</a></p>
+  <p><a href="https://semsig13-tech.github.io/NEW-DESIGN/">← Вернуться во внешний контур</a></p>
 </div>
 <script src="/NEW-DESIGN/static/tdoc-design.js"></script>
