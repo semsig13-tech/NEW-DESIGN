@@ -84,3 +84,49 @@ button, input, select { accent-color: var(--tdoc-accent); }
   .tdoc-title-version-row { align-items:flex-start; flex-direction:column; }
   .tdoc-fw-version-control { align-items:center; }
 }
+
+
+/* Full-page document explorer on the Electronic Library page. */
+.tdoc-library-explorer {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 1.4rem 0 3rem;
+  padding: 1.25rem 1.4rem;
+  overflow: visible;
+  border: 1px solid var(--tdoc-border);
+  border-radius: 14px;
+  background: var(--light);
+}
+.tdoc-library-explorer > .explorer-content {
+  max-height: none;
+  overflow: visible;
+  margin: 0;
+}
+.tdoc-library-explorer .explorer-ul {
+  padding: 0;
+}
+.tdoc-library-explorer .folder-container,
+.tdoc-library-explorer .explorer-content ul li > a {
+  padding-top: .16rem;
+  padding-bottom: .16rem;
+}
+.tdoc-library-explorer .folder-container div > button span,
+.tdoc-library-explorer .folder-container div > a {
+  font-size: .96rem;
+}
+.tdoc-library-explorer .explorer-content ul li > a {
+  display: inline-block;
+  padding-left: .2rem;
+  line-height: 1.55;
+}
+body:has(.tdoc-library-explorer) .sidebar.left .explorer {
+  display: none;
+}
+@media(max-width:800px) {
+  .tdoc-library-explorer {
+    padding: .85rem .75rem;
+    margin-top: 1rem;
+  }
+}
