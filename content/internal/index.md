@@ -5,7 +5,7 @@ description: Рабочее пространство внутренних спе
 
 <div class="tdoc-user-area">
   <div class="tdoc-user-profile"><span class="tdoc-user-avatar">С</span><span><small>ВНУТРЕННИЙ КОНТУР</small><strong>Инженер разработки и модернизации</strong></span></div>
-  <a class="tdoc-logout-link" href="/NEW-DESIGN/">Выйти</a>
+  <a class="tdoc-logout-link" href="https://semsig13-tech.github.io/NEW-DESIGN/">Выйти</a>
 </div>
 
 <div class="tdoc-home">
