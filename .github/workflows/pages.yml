@@ -71,47 +71,81 @@ jobs:
         working-directory: quartz
         run: npx quartz build
       - name: Verify generated site and features
+        shell: bash
         run: |
-          test -s quartz/public/index.html
-          find quartz/public -type f -iname '*smart-платформа*.html' -print -quit | grep -q .
-          find quartz/public -type f -iname '*см_15*.html' -print -quit | grep -q .
-          find quartz/public -type f -iname '*arcnet-2*.html' -print -quit | grep -q .
-          test -s quartz/public/компоненты-smart-платформы/index.html
-          find quartz/public/компоненты-smart-платформы -type f -iname '*см_15*.html' -print -quit | grep -q .
-          find quartz/public/компоненты-smart-платформы -type f -iname '*vcs*.html' -print -quit | grep -q .
-          find quartz/public/компоненты-smart-платформы -type f -iname '*arcnet-2*.html' -print -quit | grep -q .
-          find quartz/public/компоненты-smart-платформы -type f -iname '*mmi*.html' -print -quit | grep -q .
-          find quartz/public/компоненты-smart-платформы -type f -iname '*оптическая-дуговая-защита*.html' -print -quit | grep -q .
-          test -s quartz/public/scenarios/index.html
-          # Quartz v5 emits individual notes as <slug>.html (not <slug>/index.html).
-          test -s quartz/public/scenarios/external/project-design.html
-          test -s quartz/public/scenarios/external/commissioning.html
-          test -s quartz/public/scenarios/external/rza.html
-          test -s quartz/public/scenarios/external/telemechanization.html
-          test -s quartz/public/scenarios/external/transport.html
-          test -s quartz/public/scenarios/external/operations.html
-          test -s quartz/public/scenarios/internal/development.html
-          test -s quartz/public/scenarios/internal/marketing.html
-          test -s quartz/public/scenarios/internal/sales.html
-          test -s quartz/public/scenarios/internal/warranty.html
-          grep -q 'scenarios/external/project-design.html' quartz/public/index.html
-          grep -q 'компоненты-smart-платформы/модуль-управления-серии-см_15.html' quartz/public/index.html
-          grep -q 'scenarios/internal/development.html' quartz/public/internal/index.html
-          grep -q 'компоненты-smart-платформы/модуль-управления-серии-см_15.html' quartz/public/internal/index.html
-          test -s quartz/public/login/index.html
-          grep -q 'sisv@tavrida.ru' quartz/public/login/index.html
-          grep -q 'type="password"' quartz/public/login/index.html
-          test -s quartz/public/internal/index.html
-          grep -q 'Сценарии внутреннего контура' quartz/public/internal/index.html
-          test -s quartz/public/library/index.html
-          grep -q 'Электронная библиотека' quartz/public/library/index.html
-          grep -q 'tdoc-library-explorer' quartz/public/library/index.html
-          grep -q 'tdoc-title-version-row' quartz/public/static/tdoc-design.js
-          test -s quartz/public/fw-demo/controller-cm15/index.html
-          test -s quartz/public/fw-demo/arcnet-2/index.html
-          test -s quartz/public/static/tdoc-design.js
-          test -s quartz/public/static/tdoc-export-index.json
-          test -s quartz/public/static/tdoc-export.svg
+          set -euo pipefail
+          check_file() {
+            if [[ -s "$1" ]]; then
+              echo "PASS file: $1"
+            else
+              echo "::error::Missing or empty file: $1"
+              exit 1
+            fi
+          }
+          check_contains() {
+            if grep -Fq -- "$2" "$1"; then
+              echo "PASS text: $2 in $1"
+            else
+              echo "::error::Expected text not found: [$2] in $1"
+              echo "File size: $(wc -c < "$1") bytes"
+              exit 1
+            fi
+          }
+          check_find() {
+            if find "$1" -type f -iname "$2" -print -quit | grep -q .; then
+              echo "PASS find: $2 under $1"
+            else
+              echo "::error::No file matching $2 under $1"
+              exit 1
+            fi
+          }
+
+          check_file quartz/public/index.html
+          check_find quartz/public '*smart-платформа*.html'
+          check_find quartz/public '*см_15*.html'
+          check_find quartz/public '*arcnet-2*.html'
+          check_file quartz/public/компоненты-smart-платформы/index.html
+          check_find quartz/public/компоненты-smart-платформы '*см_15*.html'
+          check_find quartz/public/компоненты-smart-платформы '*vcs*.html'
+          check_find quartz/public/компоненты-smart-платформы '*arcnet-2*.html'
+          check_find quartz/public/компоненты-smart-платформы '*mmi*.html'
+          check_find quartz/public/компоненты-smart-платформы '*оптическая-дуговая-защита*.html'
+          check_file quartz/public/scenarios/index.html
+          check_file quartz/public/scenarios/external/project-design.html
+          check_file quartz/public/scenarios/external/commissioning.html
+          check_file quartz/public/scenarios/external/rza.html
+          check_file quartz/public/scenarios/external/telemechanization.html
+          check_file quartz/public/scenarios/external/transport.html
+          check_file quartz/public/scenarios/external/operations.html
+          check_file quartz/public/scenarios/internal/development.html
+          check_file quartz/public/scenarios/internal/marketing.html
+          check_file quartz/public/scenarios/internal/sales.html
+          check_file quartz/public/scenarios/internal/warranty.html
+          check_contains quartz/public/index.html 'scenarios/external/project-design.html'
+          check_contains quartz/public/index.html 'компоненты-smart-платформы/модуль-управления-серии-см_15.html'
+          check_contains quartz/public/internal/index.html 'scenarios/internal/development.html'
+          check_contains quartz/public/internal/index.html 'компоненты-smart-платформы/модуль-управления-серии-см_15.html'
+          check_file quartz/public/login/index.html
+          check_contains quartz/public/login/index.html 'sisv@tavrida.ru'
+          check_contains quartz/public/login/index.html 'type="password"'
+          check_file quartz/public/internal/index.html
+          check_contains quartz/public/internal/index.html 'Сценарии внутреннего контура'
+          check_file quartz/public/library/index.html
+          check_contains quartz/public/library/index.html 'Электронная библиотека'
+          check_contains quartz/public/library/index.html 'tdoc-library-explorer'
+          check_contains quartz/public/static/tdoc-design.js 'tdoc-title-version-row'
+          check_file quartz/public/fw-demo/controller-cm15/index.html
+          check_file quartz/public/fw-demo/arcnet-2/index.html
+          check_file quartz/public/static/tdoc-design.js
+          check_file quartz/public/static/tdoc-export-index.json
+          check_file quartz/public/static/tdoc-export.svg
+      - name: Upload diagnostic site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic-site
+          path: quartz/public
+          if-no-files-found: ignore
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
