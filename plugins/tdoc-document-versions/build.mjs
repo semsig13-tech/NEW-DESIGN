@@ -79,6 +79,7 @@ for (const record of records) {
 }
 
 let processed = 0
+const archivedSlugs = []
 for (const group of groups.values()) {
   if (group.length < 2) continue
 
@@ -105,6 +106,9 @@ for (const group of groups.values()) {
     .sort((a, b) => Number(b.current) - Number(a.current) || versionCompare(b.version, a.version))
 
   for (const record of group) {
+    if (record.file !== current.file) {
+      archivedSlugs.push(path.relative(contentRoot, record.file).split(path.sep).join("/").replace(/\\.md$/i, ""))
+    }
     let frontmatter = record.frontmatter
     frontmatter = writeField(frontmatter, "tdoc-version-status", record.file === current.file ? "current" : "archived")
     const updatedBlock = record.frontmatterBlock.replace(record.frontmatter, frontmatter)
@@ -119,6 +123,14 @@ for (const group of groups.values()) {
   }
 }
 
+const libraryIndex = path.join(contentRoot, "library", "index.md")
+if (fs.existsSync(libraryIndex)) {
+  const source = fs.readFileSync(libraryIndex, "utf8")
+  const encoded = escapeAttribute(JSON.stringify(archivedSlugs))
+  const updated = source.replace(/data-archived-slugs=(["']).*?\\1/i, "data-archived-slugs='" + encoded + "'")
+  if (updated !== source) fs.writeFileSync(libraryIndex, updated)
+}
+
 fs.mkdirSync(staticRoot, { recursive: true })
 fs.copyFileSync(path.join(pluginDir, "runtime.js"), path.join(staticRoot, "tdoc-document-versions.js"))
-console.log("[tdoc-document-versions] Processed " + processed + " documents in " + [...groups.values()].filter((group) => group.length > 1).length + " version groups; runtime copied to " + staticRoot + ".")
+console.log("[tdoc-document-versions] Processed " + processed + " documents in " + [...groups.values()].filter((group) => group.length > 1).length + " version groups; excluded " + archivedSlugs.length + " archived revisions from the library tree.")
