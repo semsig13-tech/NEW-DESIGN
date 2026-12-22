@@ -77,6 +77,11 @@ jobs:
           find quartz/public -type f -iname '*см_15*.html' -print -quit | grep -q .
           find quartz/public -type f -iname '*arcnet-2*.html' -print -quit | grep -q .
           test -s quartz/public/компоненты-smart-платформы/index.html
+          test -s quartz/public/компоненты-smart-платформы/модуль-управления-серии-см_15/index.html
+          test -s quartz/public/компоненты-smart-платформы/комбинированные-датчики-тока-и-напряжения-vcs_smart/index.html
+          test -s quartz/public/компоненты-smart-платформы/модуль-arcnet-2/index.html
+          test -s quartz/public/компоненты-smart-платформы/панель-mmi/index.html
+          test -s quartz/public/компоненты-smart-платформы/оптическая-дуговая-защита/index.html
           test -s quartz/public/scenarios/index.html
           test -s quartz/public/login/index.html
           grep -q 'sisv@tavrida.ru' quartz/public/login/index.html
