@@ -1,6 +1,6 @@
 # TDOC Document Versions
 
-Standalone build-time/runtime module for versioned Quartz documents.
+Portable build-time/runtime plugin for versioned Quartz documentation. It is self-contained, has no third-party dependencies, and can be moved to its own GitHub repository or published as an npm package.
 
 ## Frontmatter contract
 
@@ -21,14 +21,22 @@ tdoc-id: CM15-FW-GUIDE
 FW version: "78"
 ```
 
-All files with the same `tdoc-id` and version kind form one selector. The build script marks the current revision and emits a selector that navigates to the selected document. Archived revisions remain published but are omitted from the explorer by the TDOC custom-explorer integration.
+All files with the same `tdoc-id` and version kind form one selector. Each file represents one version; do not put several comma-separated versions in one file. The build script marks the current revision, adds a selector that navigates to the selected document, and copies the runtime script into the site's static directory.
 
-## Integration
+Archived revisions remain published and directly reachable from the selector, but are omitted from the main explorer by the TDOC custom-explorer integration.
+
+## Run
 
 ```sh
-node build.mjs quartz/content quartz/static
+node build.mjs quartz/content quartz/static /NEW-DESIGN/
 ```
 
-Copy `runtime.js` to `quartz/static/tdoc-document-versions.js`. The build script injects the required metadata marker and runtime script tag into each versioned page.
+Arguments:
 
-The module has no Quartz runtime dependency and can be moved to a separate repository or wrapped as an external Quartz plugin.
+1. Markdown content root.
+2. Quartz static output directory.
+3. Public site base path, including surrounding slashes. The default is `/`; the TDOC prototype uses `/NEW-DESIGN/`.
+
+## External integration
+
+The module does not depend on Quartz internals. To move it to a separate repository, preserve `build.mjs`, `runtime.js`, `package.json`, and this README. In a Quartz workflow, check out the plugin repository and run the CLI against the assembled content directory before `npx quartz build`. The same CLI can be published to npm and invoked with `npx`.
