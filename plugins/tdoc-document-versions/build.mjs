@@ -117,7 +117,7 @@ for (const group of groups.values()) {
       '" data-versions=\'' + escapeAttribute(JSON.stringify(versions)) + '\' hidden></div>\n' +
       '<script src="' + basePath + 'static/tdoc-document-versions.js"></script>\n\n'
     const cleanBody = body.replace(/<div class="tdoc-document-version-source"[\s\S]*?<\/div>\s*/i, "")
-      .replace(/<script src="\/NEW-DESIGN\/static\/tdoc-document-versions\.js"><\/script>\s*/i, "")
+      .replace(/<script src="[^"]*\/static\/tdoc-document-versions\.js"><\/script>\s*/i, "")
     fs.writeFileSync(record.file, updatedBlock + marker + cleanBody)
     processed++
   }
