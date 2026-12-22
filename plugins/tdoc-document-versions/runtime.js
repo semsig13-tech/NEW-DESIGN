@@ -20,13 +20,21 @@
 
       const select = document.createElement("select")
       select.setAttribute("aria-label", caption.textContent)
+      const currentPath = window.location.pathname.replace(/\\/+$/, "") || "/"
+      let matchedCurrentPage = false
       versions.forEach((version) => {
         const option = document.createElement("option")
         option.value = version.url
         option.textContent = version.label
-        option.selected = Boolean(version.current)
+        const optionPath = new URL(version.url, window.location.origin).pathname.replace(/\\/+$/, "") || "/"
+        option.selected = optionPath === currentPath
+        if (option.selected) matchedCurrentPage = true
         select.append(option)
       })
+      if (!matchedCurrentPage) {
+        const currentOption = versions.find((version) => version.current)
+        if (currentOption) select.value = currentOption.url
+      }
       select.addEventListener("change", () => {
         if (select.value) window.location.assign(select.value)
       })
