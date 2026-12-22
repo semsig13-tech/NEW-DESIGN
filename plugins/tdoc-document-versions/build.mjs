@@ -107,7 +107,7 @@ for (const group of groups.values()) {
 
   for (const record of group) {
     if (record.file !== current.file) {
-      archivedSlugs.push(path.relative(contentRoot, record.file).split(path.sep).join("/").replace(/\\.md$/i, ""))
+      archivedSlugs.push(path.relative(contentRoot, record.file).split(path.sep).join("/").slice(0, -3))
     }
     let frontmatter = record.frontmatter
     frontmatter = writeField(frontmatter, "tdoc-version-status", record.file === current.file ? "current" : "archived")
