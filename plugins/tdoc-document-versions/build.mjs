@@ -127,7 +127,7 @@ const libraryIndex = path.join(contentRoot, "library", "index.md")
 if (fs.existsSync(libraryIndex)) {
   const source = fs.readFileSync(libraryIndex, "utf8")
   const encoded = escapeAttribute(JSON.stringify(archivedSlugs))
-  const updated = source.replace(/data-archived-slugs=(["']).*?\\1/i, "data-archived-slugs='" + encoded + "'")
+  const updated = source.replace(/data-archived-slugs=(["'])[^"']*["']/i, "data-archived-slugs='" + encoded + "'")
   if (updated !== source) fs.writeFileSync(libraryIndex, updated)
 }
 
