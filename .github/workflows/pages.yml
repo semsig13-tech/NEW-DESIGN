@@ -79,7 +79,13 @@ jobs:
           test -s quartz/public/компоненты-smart-платформы/index.html
           test -s quartz/public/scenarios/index.html
           test -s quartz/public/login/index.html
+          grep -q 'sisv@tavrida.ru' quartz/public/login/index.html
+          grep -q 'type="password"' quartz/public/login/index.html
           test -s quartz/public/internal/index.html
+          grep -q 'Сценарии внутреннего контура' quartz/public/internal/index.html
+          test -s quartz/public/library/index.html
+          grep -q 'корневой странице библиотеки' quartz/public/library/index.html
+          grep -q 'tdoc-title-version-row' quartz/public/static/tdoc-design.js
           test -s quartz/public/fw-demo/controller-cm15/index.html
           test -s quartz/public/fw-demo/arcnet-2/index.html
           test -s quartz/public/static/tdoc-design.js
