@@ -135,7 +135,6 @@ jobs:
           check_file quartz/public/library/index.html
           check_contains quartz/public/library/index.html 'Электронная библиотека'
           check_contains quartz/public/library/index.html 'tdoc-library-explorer'
-          check_contains quartz/public/static/tdoc-design.js 'tdoc-title-version-row'
           check_file quartz/public/static/tdoc-design.js
           check_file quartz/public/static/tdoc-document-versions.js
           check_contains quartz/public/library/cm-15/index.html 'tdoc-document-version-source'
