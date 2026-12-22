@@ -11,22 +11,22 @@ publish: true
 ## Внешний контур
 
 ### Инженер-проектировщик
-[Подготовка технического решения](externalal/project-design/)
+[Подготовка технического решения](external/project-design/)
 
 ### Инженер-наладчик
-[Первый запуск и наладка](externalal/commissioning/)
+[Первый запуск и наладка](external/commissioning/)
 
 ### Инженер службы РЗА
-[Настройка и проверка РЗА](externalal/rza/)
+[Настройка и проверка РЗА](external/rza/)
 
 ### Инженер службы телемеханизации
-[Настройка обмена данными](externalal/telemechanization/)
+[Настройка обмена данными](external/telemechanization/)
 
 ### Инженер службы транспорта
-[Состав и подготовка оборудования](externalal/transport/)
+[Состав и подготовка оборудования](external/transport/)
 
 ### Инженер оперативной службы
-[Оперативная эксплуатация](externalal/operations/)
+[Оперативная эксплуатация](external/operations/)
 
 ## Внутренний контур
 
