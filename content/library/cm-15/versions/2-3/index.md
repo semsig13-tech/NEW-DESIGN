@@ -5,6 +5,7 @@ publish: true
 tdoc-id: CM15-GUIDE-001
 tdoc-version: "2.3"
 tdoc-version-status: archived
+tdoc-version-date: "15.09.2026"
 tdoc-access: public
 tdoc-roles: []
 ---
@@ -12,7 +13,6 @@ tdoc-roles: []
 <div class="tdoc-document-head">
   <div class="tdoc-document-meta"><span class="tdoc-archive-status">Архивная редакция</span><span>Опубликована 15.09.2026</span></div>
 </div>
-<script src="/NEW-DESIGN/static/tdoc-design.js"></script>
 
 # CM_15 — версия 2.3
 
