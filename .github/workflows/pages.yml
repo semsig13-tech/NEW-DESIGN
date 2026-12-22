@@ -104,7 +104,9 @@ jobs:
           test -s quartz/public/internal/index.html
           grep -q 'Сценарии внутреннего контура' quartz/public/internal/index.html
           test -s quartz/public/library/index.html
-          grep -q 'корневой странице библиотеки' quartz/public/library/index.html
+          grep -q 'Полный каталог технической документации' quartz/public/library/index.html
+          grep -q 'tdoc-library-explorer explorer' quartz/public/library/index.html
+          grep -q 'data-collapsed="open"' quartz/public/library/index.html
           grep -q 'tdoc-title-version-row' quartz/public/static/tdoc-design.js
           test -s quartz/public/fw-demo/controller-cm15/index.html
           test -s quartz/public/fw-demo/arcnet-2/index.html
