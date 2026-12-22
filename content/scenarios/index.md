@@ -11,35 +11,35 @@ publish: true
 ## Внешний контур
 
 ### Инженер-проектировщик
-[Подготовка технического решения](/NEW-DESIGN/scenarios/external/project-design/)
+[Подготовка технического решения](externalal/project-design/)
 
 ### Инженер-наладчик
-[Первый запуск и наладка](/NEW-DESIGN/scenarios/external/commissioning/)
+[Первый запуск и наладка](externalal/commissioning/)
 
 ### Инженер службы РЗА
-[Настройка и проверка РЗА](/NEW-DESIGN/scenarios/external/rza/)
+[Настройка и проверка РЗА](externalal/rza/)
 
 ### Инженер службы телемеханизации
-[Настройка обмена данными](/NEW-DESIGN/scenarios/external/telemechanization/)
+[Настройка обмена данными](externalal/telemechanization/)
 
 ### Инженер службы транспорта
-[Состав и подготовка оборудования](/NEW-DESIGN/scenarios/external/transport/)
+[Состав и подготовка оборудования](externalal/transport/)
 
 ### Инженер оперативной службы
-[Оперативная эксплуатация](/NEW-DESIGN/scenarios/external/operations/)
+[Оперативная эксплуатация](externalal/operations/)
 
 ## Внутренний контур
 
 ### Инженер разработки и модернизации
-[Разработка и модернизация](/NEW-DESIGN/scenarios/internal/development/)
+[Разработка и модернизация](internal/development/)
 
 ### Маркетинг
-[Подготовка продуктовых материалов](/NEW-DESIGN/scenarios/internal/marketing/)
+[Подготовка продуктовых материалов](internal/marketing/)
 
 ### Менеджер по продажам
-[Подбор технического решения для заказчика](/NEW-DESIGN/scenarios/internal/sales/)
+[Подбор технического решения для заказчика](internal/sales/)
 
 ### Инженер гарантийного обслуживания
-[Гарантийное обслуживание](/NEW-DESIGN/scenarios/internal/warranty/)
+[Гарантийное обслуживание](internal/warranty/)
 
 > Внутренние сценарии используют опубликованные материалы TDOC, доступные в демонстрационной сборке. Сами сценарии не являются механизмом разграничения доступа.
