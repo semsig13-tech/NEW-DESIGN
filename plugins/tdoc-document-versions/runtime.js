@@ -20,13 +20,13 @@
 
       const select = document.createElement("select")
       select.setAttribute("aria-label", caption.textContent)
-      const currentPath = window.location.pathname.replace(/\\/+$/, "") || "/"
+      const currentPath = window.location.pathname.replace(/\/+$/, "") || "/"
       let matchedCurrentPage = false
       versions.forEach((version) => {
         const option = document.createElement("option")
         option.value = version.url
         option.textContent = version.label
-        const optionPath = new URL(version.url, window.location.origin).pathname.replace(/\\/+$/, "") || "/"
+        const optionPath = new URL(version.url, window.location.origin).pathname.replace(/\/+$/, "") || "/"
         option.selected = optionPath === currentPath
         if (option.selected) matchedCurrentPage = true
         select.append(option)
