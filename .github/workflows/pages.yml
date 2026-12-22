@@ -83,6 +83,21 @@ jobs:
           find quartz/public/компоненты-smart-платформы -type f -iname '*mmi*.html' -print -quit | grep -q .
           find quartz/public/компоненты-smart-платформы -type f -iname '*оптическая-дуговая-защита*.html' -print -quit | grep -q .
           test -s quartz/public/scenarios/index.html
+          # Quartz v5 emits individual notes as <slug>.html (not <slug>/index.html).
+          test -s quartz/public/scenarios/external/project-design.html
+          test -s quartz/public/scenarios/external/commissioning.html
+          test -s quartz/public/scenarios/external/rza.html
+          test -s quartz/public/scenarios/external/telemechanization.html
+          test -s quartz/public/scenarios/external/transport.html
+          test -s quartz/public/scenarios/external/operations.html
+          test -s quartz/public/scenarios/internal/development.html
+          test -s quartz/public/scenarios/internal/marketing.html
+          test -s quartz/public/scenarios/internal/sales.html
+          test -s quartz/public/scenarios/internal/warranty.html
+          grep -q 'scenarios/external/project-design.html' quartz/public/index.html
+          grep -q 'компоненты-smart-платформы/модуль-управления-серии-см_15.html' quartz/public/index.html
+          grep -q 'scenarios/internal/development.html' quartz/public/internal/index.html
+          grep -q 'компоненты-smart-платформы/модуль-управления-серии-см_15.html' quartz/public/internal/index.html
           test -s quartz/public/login/index.html
           grep -q 'sisv@tavrida.ru' quartz/public/login/index.html
           grep -q 'type="password"' quartz/public/login/index.html
