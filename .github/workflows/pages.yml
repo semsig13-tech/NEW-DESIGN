@@ -52,7 +52,6 @@ jobs:
           cp design/quartz/styles/tdoc-design.scss quartz/quartz/styles/tdoc-design.scss
           cat design/quartz/styles/tdoc-design.scss >> quartz/quartz/styles/custom.scss
           cp design/static/tdoc-design.js quartz/quartz/static/tdoc-design.js
-          cp design/plugins/tdoc-document-versions/runtime.js quartz/quartz/static/tdoc-document-versions.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -70,7 +69,7 @@ jobs:
           node --check design/plugins/tdoc-document-versions/build.mjs
           node --check design/plugins/tdoc-document-versions/runtime.js
       - name: Build document version metadata
-        run: node design/plugins/tdoc-document-versions/build.mjs quartz/content quartz/quartz/static
+        run: node design/plugins/tdoc-document-versions/build.mjs quartz/content quartz/quartz/static /NEW-DESIGN/
       - name: Build Quartz
         working-directory: quartz
         run: npx quartz build
