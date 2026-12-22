@@ -70,6 +70,8 @@ jobs:
       - name: Build Quartz
         working-directory: quartz
         run: npx quartz build
+      - name: Normalize internal links for GitHub Pages
+        run: node design/scripts/fix-github-pages-links.mjs
       - name: Verify generated site and features
         shell: bash
         run: |
