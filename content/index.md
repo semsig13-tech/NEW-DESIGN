@@ -4,7 +4,7 @@ description: Техническая документация Smart-платфо�
 ---
 
 <div class="tdoc-user-area">
-  <a class="tdoc-login-link" href="/NEW-DESIGN/login/"><span aria-hidden="true">↗</span> Авторизация</a>
+  <a class="tdoc-login-link" href="https://semsig13-tech.github.io/NEW-DESIGN/login/"><span aria-hidden="true">↗</span> Авторизация</a>
 </div>
 
 <div class="tdoc-home">
@@ -42,7 +42,7 @@ description: Техническая документация Smart-платфо�
     </div>
   </section>
 
-  <section class="tdoc-library-promo"><div><div class="tdoc-eyebrow">ЕДИНАЯ СТРУКТУРА</div><h2>Электронная библиотека</h2><p>Откройте верхний уровень дерева документации и переходите к нужному разделу.</p></div><a class="tdoc-primary-link" href="/NEW-DESIGN/library/">Открыть библиотеку <span>→</span></a></section>
+  <section class="tdoc-library-promo"><div><div class="tdoc-eyebrow">ЕДИНАЯ СТРУКТУРА</div><h2>Электронная библиотека</h2><p>Откройте корневой уровень проводника TDOC и переходите к любому разделу документации.</p></div><a class="tdoc-primary-link" href="/NEW-DESIGN/library/">Открыть библиотеку <span>→</span></a></section>
   <div class="tdoc-footnote">Демонстрационный внешний контур. Кнопка авторизации открывает макет перехода во внутренний контур без проверки учётных данных.</div>
 </div>
 <script src="/NEW-DESIGN/static/tdoc-design.js"></script>
