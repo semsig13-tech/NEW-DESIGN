@@ -163,6 +163,8 @@ plugins:
 
   - source: github:semsig13-tech/custom-explorer#main
     enabled: true
+    options:
+      hiddenFolders: ["login", "scenarios", "internal"]
     layout:
       position: left
       priority: 50
