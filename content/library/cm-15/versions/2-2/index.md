@@ -10,9 +10,7 @@ tdoc-roles: []
 ---
 
 <div class="tdoc-document-head">
-  <div class="tdoc-eyebrow">АРХИВ РЕДАКЦИЙ / CM_15</div>
   <div class="tdoc-document-meta"><span class="tdoc-archive-status">Архивная редакция</span><span>Опубликована 10.03.2026</span></div>
-  <label class="tdoc-version-control" for="tdoc-version-select"><span>Версия документа</span><select id="tdoc-version-select"><option value="/NEW-DESIGN/library/cm-15/">2.4 · текущая · 21.12.2026</option><option value="/NEW-DESIGN/library/cm-15/versions/2-3/">2.3 · архивная · 15.09.2026</option><option value="/NEW-DESIGN/library/cm-15/versions/2-2/" selected>2.2 · архивная · 10.03.2026</option></select></label>
 </div>
 <script src="/NEW-DESIGN/static/tdoc-design.js"></script>
 
