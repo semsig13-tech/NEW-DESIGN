@@ -5,6 +5,7 @@ publish: true
 tdoc-id: CM15-GUIDE-001
 tdoc-version: "2.4"
 tdoc-version-status: current
+tdoc-version-date: "21.12.2026"
 tdoc-access: public
 tdoc-roles: []
 ---
@@ -15,7 +16,6 @@ tdoc-roles: []
     <span>Документ: CM15-GUIDE-001</span>
   </div>
 </div>
-<script src="/NEW-DESIGN/static/tdoc-design.js"></script>
 
 # CM_15 — контроллер присоединения
 
