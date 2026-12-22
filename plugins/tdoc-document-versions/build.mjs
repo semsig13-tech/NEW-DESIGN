@@ -1,9 +1,11 @@
 import fs from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
 const contentRoot = path.resolve(process.argv[2] || "quartz/content")
 const staticRoot = path.resolve(process.argv[3] || "quartz/static")
-const basePath = "/NEW-DESIGN/"
+const basePath = (process.argv[4] || process.env.TDOC_BASE_PATH || "/").replace(/\/*$/, "/")
+const pluginDir = path.dirname(fileURLToPath(import.meta.url))
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -117,4 +119,5 @@ for (const group of groups.values()) {
 }
 
 fs.mkdirSync(staticRoot, { recursive: true })
-console.log("[tdoc-document-versions] Processed " + processed + " documents in " + [...groups.values()].filter((group) => group.length > 1).length + " version groups.")
+fs.copyFileSync(path.join(pluginDir, "runtime.js"), path.join(staticRoot, "tdoc-document-versions.js"))
+console.log("[tdoc-document-versions] Processed " + processed + " documents in " + [...groups.values()].filter((group) => group.length > 1).length + " version groups; runtime copied to " + staticRoot + ".")
