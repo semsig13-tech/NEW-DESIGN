@@ -139,12 +139,13 @@ jobs:
           check_contains quartz/public/library/index.html 'Электронная библиотека'
           check_contains quartz/public/library/index.html 'tdoc-library-explorer'
           check_contains quartz/public/library/index.html 'data-hidden-folders'
-          check_file quartz/public/library/cm-15/index.html
-          check_file quartz/public/library/cm-15/versions/2-3/index.html
-          check_contains quartz/public/library/cm-15/index.html 'tdoc-document-version-source'
-          check_contains quartz/public/library/cm-15/index.html 'versions/2-3/'
-          check_contains quartz/public/index.html 'library/cm-15/versions/2-3/index'
-          check_contains quartz/public/library/index.html 'library/cm-15/versions/2-3/index'
+          check_file quartz/public/library/cm-15.html
+          check_file quartz/public/library/versions/cm-15-2-2.html
+          check_file quartz/public/library/versions/cm-15-2-3.html
+          check_contains quartz/public/library/cm-15.html 'tdoc-document-version-source'
+          check_contains quartz/public/library/cm-15.html 'cm-15-2-3.html'
+          check_contains quartz/public/library/versions/cm-15-2-3.html 'tdoc-document-version-source'
+          check_contains quartz/public/library/index.html 'library/versions/cm-15-2-3'
           if [[ -e quartz/public/fw-demo ]]; then echo "::error::Obsolete FW demo folder is still published"; exit 1; fi
           check_file quartz/public/static/tdoc-design.js
           check_file quartz/public/static/tdoc-document-versions.js
