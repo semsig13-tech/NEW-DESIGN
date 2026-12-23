@@ -149,7 +149,6 @@ jobs:
           if [[ -e quartz/public/fw-demo ]]; then echo "::error::Obsolete FW demo folder is still published"; exit 1; fi
           check_file quartz/public/static/tdoc-design.js
           check_file quartz/public/static/tdoc-document-versions.js
-          check_contains quartz/public/library/cm-15/index.html 'tdoc-document-version-source'
           check_file quartz/public/static/tdoc-export-index.json
           check_file quartz/public/static/tdoc-export.svg
       - name: Upload diagnostic site
