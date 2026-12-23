@@ -161,7 +161,7 @@ plugins:
       enableDocxExport: true
       enablePdfExport: true
 
-  # Hides selected navigation folders and excludes archived revisions from the explorer tree.
+  # Completely hides selected folders with all descendants and shows only current document revisions in the explorer.
   - source: github:semsig13-tech/custom-explorer#main
     enabled: true
     options:
