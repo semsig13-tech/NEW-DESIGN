@@ -23,7 +23,7 @@ FW version: "78"
 
 All files with the same `tdoc-id` and version kind form one selector. Each file represents one version; do not put several comma-separated versions in one file. The build script marks the current revision, adds a selector that navigates to the selected document, and copies the runtime script into the site's static directory.
 
-Archived revisions remain published and directly reachable from the selector, but are omitted from the main explorer by the TDOC custom-explorer integration.
+Each Markdown document controls its own visibility through `tdoc-version-status`. Documents marked `archived` are removed from the explorer's document index before the tree is built; folder names and folder locations do not determine visibility. Archived revisions remain published and directly reachable through the version selector, including when opened directly by URL.
 
 ## Run
 
