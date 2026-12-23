@@ -10,7 +10,7 @@ description: Полное дерево технической документа
   <p class="tdoc-library-hint">Дерево строится автоматически из того же индекса и с теми же правилами сортировки, что и проводник TDOC. В нём отображаются документы и вложенные папки из подключённой документации.</p>
 </div>
 
-<div class="tdoc-library-explorer explorer" data-behavior="collapse" data-collapsed="open" data-savestate="false" data-order-map="{}" data-hidden-folders='["login","scenarios","internal"]' data-archived-slugs="[]">
+<div class="tdoc-library-explorer explorer" data-behavior="collapse" data-collapsed="open" data-savestate="false" data-order-map="{}" data-hidden-folders='["login","scenarios","internal","library/versions"]' data-archived-slugs="[]">
   <div class="explorer-content" aria-expanded="true" role="group">
     <ul class="explorer-ul"></ul>
   </div>
