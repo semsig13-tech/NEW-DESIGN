@@ -123,6 +123,16 @@ for (const group of groups.values()) {
   }
 }
 
+// Build the archive index from each document's own frontmatter status.
+// This also covers archived documents that are not part of a version selector.
+archivedSlugs.length = 0
+for (const file of walk(contentRoot)) {
+  const source = fs.readFileSync(file, "utf8")
+  const fm = source.match(/^---\\s*\\n([\\s\\S]*?)\\n---\\s*\\n?/)
+  if (!fm || readField(fm[1], "tdoc-version-status").toLowerCase() !== "archived") continue
+  archivedSlugs.push(path.relative(contentRoot, file).split(path.sep).join("/").slice(0, -3))
+}
+
 const libraryIndex = path.join(contentRoot, "library", "index.md")
 if (fs.existsSync(libraryIndex)) {
   const source = fs.readFileSync(libraryIndex, "utf8")
