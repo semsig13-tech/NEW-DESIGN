@@ -120,7 +120,7 @@ jobs:
           check_file quartz/public/scenarios/external/commissioning.html
           check_file quartz/public/scenarios/external/rza.html
           check_file quartz/public/scenarios/external/telemechanization.html
-          check_file quartz/public/scenarios/external/transport.html
+          check_file quartz/public/scenarios/external/energy-metering.html
           check_file quartz/public/scenarios/external/operations.html
           check_file quartz/public/scenarios/internal/development.html
           check_file quartz/public/scenarios/internal/marketing.html
