@@ -161,7 +161,7 @@ plugins:
       enableDocxExport: true
       enablePdfExport: true
 
-  # Completely hides selected folders with all descendants and shows only current document revisions in the explorer.
+  # Completely hides selected folders with all descendants, shows only current revisions, and renders leaf index pages as documents.
   - source: github:semsig13-tech/custom-explorer#main
     enabled: true
     options:
